@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Created-By: Apache Jackrabbit FileVault - Package Maven Plugin 1.1.4
+Build-Jdk-Spec: 21
+Implementation-Title: AEM Training - All
+Implementation-Version: 0.0.1-SNAPSHOT
+Content-Package-Type: container
+Content-Package-Id: com.aem.training:aem-training.all:0.0.1-SNAPSHOT
+Content-Package-Description: All content package for AEM Training
+Content-Package-Roots: /apps/aem-training-packages,/apps/aem-training-ve
+ ndor-packages
+

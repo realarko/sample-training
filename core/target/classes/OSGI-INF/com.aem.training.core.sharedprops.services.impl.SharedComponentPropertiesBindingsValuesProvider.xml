@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="com.aem.training.core.sharedprops.services.impl.SharedComponentPropertiesBindingsValuesProvider">
+  <service>
+    <provide interface="org.apache.sling.scripting.api.BindingsValuesProvider"/>
+  </service>
+  <reference name="pageRootProvider" interface="com.aem.training.core.sharedprops.services.PageRootProvider" field="pageRootProvider"/>
+  <reference name="sharedComponentProperties" interface="com.aem.training.core.sharedprops.services.SharedComponentProperties" field="sharedComponentProperties"/>
+  <implementation class="com.aem.training.core.sharedprops.services.impl.SharedComponentPropertiesBindingsValuesProvider"/>
+</scr:component>

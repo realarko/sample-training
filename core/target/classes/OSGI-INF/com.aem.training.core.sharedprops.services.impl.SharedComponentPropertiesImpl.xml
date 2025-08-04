@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="com.aem.training.core.sharedprops.services.impl.SharedComponentPropertiesImpl">
+  <service>
+    <provide interface="com.aem.training.core.sharedprops.services.SharedComponentProperties"/>
+  </service>
+  <implementation class="com.aem.training.core.sharedprops.services.impl.SharedComponentPropertiesImpl"/>
+</scr:component>

@@ -1,0 +1,4 @@
+com/aem/training/core/servlets/SimpleServletTest.class
+com/aem/training/core/schedulers/SimpleScheduledTaskTest.class
+com/aem/training/core/listeners/SimpleResourceListenerTest.class
+com/aem/training/core/filters/LoggingFilterTest.class

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="com.aem.training.core.sharedprops.services.impl.CustomSharedPropPageProvider" immediate="true" activate="activate" deactivate="deactivate">
+  <property name="service.ranking" type="Integer" value="12000"/>
+  <service>
+    <provide interface="com.day.cq.wcm.api.PageInfoProvider"/>
+  </service>
+  <reference name="pageRootProvider" interface="com.aem.training.core.sharedprops.services.PageRootProvider" field="pageRootProvider"/>
+  <reference name="repository" interface="org.apache.sling.jcr.api.SlingRepository" field="repository"/>
+  <reference name="resourceResolverFactory" interface="org.apache.sling.api.resource.ResourceResolverFactory" field="resourceResolverFactory"/>
+  <reference name="sharedComponentProperties" interface="com.aem.training.core.sharedprops.services.SharedComponentProperties" field="sharedComponentProperties"/>
+  <reference name="staticComponentEligibilityService" interface="com.aem.training.core.sharedprops.services.StaticComponentEligibilityService" field="staticComponentEligibilityService"/>
+  <implementation class="com.aem.training.core.sharedprops.services.impl.CustomSharedPropPageProvider"/>
+</scr:component>

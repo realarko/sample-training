@@ -1,0 +1,7 @@
+org/apache/sling/scripting/sightly/apps/aem__002d__training/components/xfpage/customfooterlibs_html.class
+org/apache/sling/scripting/sightly/apps/aem__002d__training/components/page/customheaderlibs_html.class
+org/apache/sling/scripting/sightly/apps/aem__002d__training/components/xfpage/customheaderlibs_html.class
+org/apache/sling/scripting/sightly/apps/aem__002d__training/components/xfpage/content_html.class
+org/apache/sling/scripting/sightly/apps/aem__002d__training/components/sample/sample_html.class
+org/apache/sling/scripting/sightly/apps/aem__002d__training/components/static_/samplestatic/samplestatic_html.class
+org/apache/sling/scripting/sightly/apps/aem__002d__training/components/page/customfooterlibs_html.class

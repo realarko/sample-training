@@ -1,0 +1,20 @@
+Hello from Sample Component
+
+<sly data-sly-use.model="com.aem.training.core.models.SampleComponentModel">
+
+    <h1 data-sly-test="${model.customText}">${model.customText}</h1>
+
+modified by : ${model.ModifiedBy}
+
+<!--    <ul data-sly-list="${model.staticList}">-->
+<!--        <li>${item}</li>-->
+<!--    </ul>-->
+
+    <div data-sly-repeat="${model.students}">
+        <H2>${item.name}</H2>
+        <H3>${item.course}</H3>
+    </div>
+
+    <p data-sly-repeat="${model.staticList}">${item}</p>
+
+</sly>

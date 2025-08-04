@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="com.aem.training.core.sharedprops.services.impl.PageRootProviderImpl" immediate="true">
+  <service>
+    <provide interface="com.aem.training.core.sharedprops.services.PageRootProvider"/>
+  </service>
+  <reference name="configList" cardinality="0..n" interface="com.aem.training.core.sharedprops.services.impl.PageRootProviderConfig" field="configList" field-collection-type="service"/>
+  <implementation class="com.aem.training.core.sharedprops.services.impl.PageRootProviderImpl"/>
+</scr:component>

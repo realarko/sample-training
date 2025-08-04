@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metatype:MetaData xmlns:metatype="http://www.osgi.org/xmlns/metatype/v1.2.0" localization="OSGI-INF/l10n/com.aem.training.core.sharedprops.services.impl.PageRootProviderConfig$Config">
+  <OCD id="com.aem.training.core.sharedprops.services.impl.PageRootProviderConfig$Config" name="Page Root Provider Config" description="Configuration for Page Root Provider">
+    <AD id="page.root.path" type="String" cardinality="2147483647" name="Root page path pattern" description="Regex(es) used to select the root page root path. Regex must contain at least one group (with index 1) which is used as page root. It is matched against the given path. Evaluates list top-down; first match wins. Defaults to [ /content ]" default="/content"/>
+  </OCD>
+</metatype:MetaData>

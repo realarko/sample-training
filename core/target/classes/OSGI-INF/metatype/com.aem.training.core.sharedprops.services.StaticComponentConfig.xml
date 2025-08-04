@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metatype:MetaData xmlns:metatype="http://www.osgi.org/xmlns/metatype/v1.2.0" localization="OSGI-INF/l10n/com.aem.training.core.sharedprops.services.StaticComponentConfig">
+  <OCD id="com.aem.training.core.sharedprops.services.StaticComponentConfig" name="Static Component Config" description="">
+    <AD id="resourceTypes" type="String" cardinality="2147483647" name="Eligible Static Component Resource Types" description="List of resourceTypes eligible for static shared property behavior" default=""/>
+  </OCD>
+  <Designate pid="com.aem.training.core.sharedprops.services.impl.StaticComponentEligibilityServiceImpl">
+    <Object ocdref="com.aem.training.core.sharedprops.services.StaticComponentConfig"/>
+  </Designate>
+</metatype:MetaData>

@@ -1,0 +1,6 @@
+{
+  "service.ranking:Integer": 1,
+  "user.mapping": [
+    "aem-training.core:shared-component-props=[acs-commons-shared-component-props-service]"
+  ]
+}

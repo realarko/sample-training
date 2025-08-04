@@ -10,11 +10,13 @@ com/aem/training/core/sharedprops/services/servlets/StaticSharedComponentsServle
 com/aem/training/core/listeners/package-info.class
 com/aem/training/core/models/ProductListModel.class
 com/aem/training/core/models/package-info.class
+com/aem/training/core/sharedprops/services/filter/InjectParamOnStaticPathFilter$1.class
 com/aem/training/core/sharedprops/services/SharedComponentProperties.class
 com/aem/training/core/jobs/fiddle.class
 com/aem/training/core/sharedprops/services/impl/PageRootProviderConfig.class
 com/aem/training/core/sharedprops/services/impl/PageRootProviderImpl.class
 com/aem/training/core/sharedprops/services/StaticComponentConfig.class
+com/aem/training/core/sharedprops/services/filter/InjectParamOnStaticPathFilter.class
 com/aem/training/core/sharedprops/services/impl/SharedComponentPropertiesImpl.class
 com/aem/training/core/filters/package-info.class
 com/aem/training/core/pojo/Student.class

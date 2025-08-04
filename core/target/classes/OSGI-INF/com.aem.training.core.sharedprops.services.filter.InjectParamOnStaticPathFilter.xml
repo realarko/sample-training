@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="com.aem.training.core.sharedprops.services.filter.InjectParamOnStaticPathFilter">
+  <property name="service.ranking" type="Integer" value="5000"/>
+  <property name="sling.filter.scope" type="String" value="REQUEST"/>
+  <service>
+    <provide interface="javax.servlet.Filter"/>
+  </service>
+  <implementation class="com.aem.training.core.sharedprops.services.filter.InjectParamOnStaticPathFilter"/>
+</scr:component>

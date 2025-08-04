@@ -4,7 +4,7 @@
 <comment>AEM Training - All</comment>
 <entry key="cloudManagerTarget">all</entry>
 <entry key="allowIndexDefinitions">false</entry>
-<entry key="created">2025-08-04T14:11:59.990Z</entry>
+<entry key="created">2025-08-04T16:41:08.263Z</entry>
 <entry key="groupId">com.aem.training</entry>
 <entry key="name">aem-training.all</entry>
 <entry key="description">All content package for AEM Training</entry>

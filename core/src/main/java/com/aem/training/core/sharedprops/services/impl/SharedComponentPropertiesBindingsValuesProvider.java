@@ -2,6 +2,7 @@ package com.aem.training.core.sharedprops.services.impl;
 
 import com.aem.training.core.sharedprops.services.PageRootProvider;
 import com.aem.training.core.sharedprops.services.SharedComponentProperties;
+import com.day.cq.wcm.api.LanguageManager;
 import com.day.cq.wcm.api.Page;
 import com.day.cq.wcm.api.components.Component;
 import com.day.cq.wcm.commons.WCMUtils;
@@ -15,6 +16,7 @@ import org.slf4j.LoggerFactory;
 
 import javax.script.Bindings;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 @org.osgi.service.component.annotations.Component(service = BindingsValuesProvider.class)
@@ -26,6 +28,9 @@ public class SharedComponentPropertiesBindingsValuesProvider implements Bindings
 
     @Reference
     private SharedComponentProperties sharedComponentProperties;
+
+    @Reference
+    private LanguageManager languageManager;
 
     @Override
     public void addBindings(Bindings bindings) {
@@ -41,18 +46,24 @@ public class SharedComponentPropertiesBindingsValuesProvider implements Bindings
         }
     }
 
+    private String getLanguage(Resource resource) {
+        Locale locale = languageManager.getLanguage(resource);
+        return locale != null ? locale.getLanguage() : "en";
+    }
+
     private void setSharedProperties(Bindings bindings, Resource resource, Component component) {
         Page pageRoot = pageRootProvider.getRootPage(resource);
         if (pageRoot != null) {
-            String globalPropsPath = pageRoot.getPath() + "/jcr:content/" + SharedComponentProperties.NN_GLOBAL_COMPONENT_PROPERTIES;
+            String language = getLanguage(resource);
+            String languageSegment = (language != null) ? language + "/" : "";
+            String globalPropsPath = pageRoot.getPath() + "/jcr:content/" + languageSegment + SharedComponentProperties.NN_GLOBAL_COMPONENT_PROPERTIES;
             Resource globalPropsResource = resource.getResourceResolver().getResource(globalPropsPath);
             if (globalPropsResource != null) {
                 bindings.put(SharedComponentProperties.GLOBAL_PROPERTIES, globalPropsResource.getValueMap());
                 bindings.put(SharedComponentProperties.GLOBAL_PROPERTIES_RESOURCE, globalPropsResource);
             }
 
-            String sharedPropsPath = pageRoot.getPath() + "/jcr:content/" + SharedComponentProperties.NN_SHARED_COMPONENT_PROPERTIES +  "/"
-                    + component.getResourceType();
+            String sharedPropsPath = getSharedPropsPath(pageRoot, component.getResourceType(), resource, languageSegment);
             Resource sharedPropsResource = resource.getResourceResolver().getResource(sharedPropsPath);
             if (sharedPropsResource != null) {
                 bindings.put(SharedComponentProperties.SHARED_PROPERTIES, sharedPropsResource.getValueMap());
@@ -90,5 +101,18 @@ public class SharedComponentPropertiesBindingsValuesProvider implements Bindings
         }
 
         return new ValueMapDecorator(mergedProperties);
+    }
+
+    private String getSharedPropsPath(Page pageRoot, String resourceType, Resource resource, String languageSegment) {
+        String basePath = pageRoot.getPath() + "/jcr:content/" + languageSegment + SharedComponentProperties.NN_SHARED_COMPONENT_PROPERTIES + "/";
+        if (resourceType.contains("static")) {
+            int lastSlash = resourceType.lastIndexOf('/');
+            String newResourceType = (lastSlash != -1)
+                    ? resourceType.substring(0, lastSlash + 1) + resource.getName()
+                    : resource.getName();
+            return basePath + newResourceType;
+        } else {
+            return basePath + resourceType;
+        }
     }
 }

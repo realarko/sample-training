@@ -54,7 +54,7 @@
                         var typeParts = editable.type.split("/");
                         typeParts[typeParts.length - 1] = editable.name;
                         sharedComponentDialogSrc += "/" + typeParts.join("/");
-                    } else if (editable.type.includes("static")) {
+                    } else if (type === "shared") {
                         sharedComponentDialogSrc += "/" + editable.type;
                     }
 
